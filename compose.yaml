@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_DB: yak_ledger
+      POSTGRES_USER: yak_ledger
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "yak_ledger", "-d", "yak_ledger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
